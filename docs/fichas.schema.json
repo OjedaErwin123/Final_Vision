@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OjedaErwin123/final_vision/docs/fichas.schema.json",
+  "title": "Base de fichas técnicas de piezas de computadora",
+  "description": "Cada entrada es la ficha que la app despliega cuando reconoce la pieza. El campo 'id' debe coincidir con el nombre de la carpeta de la clase en el dataset (raw/Sx/<id>/).",
+  "type": "object",
+  "required": ["version", "productos"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "description": "Versión de la base de fichas (semver)." },
+    "entorno": { "type": "string" },
+    "productos": {
+      "type": "array",
+      "minItems": 5,
+      "items": { "$ref": "#/$defs/ficha" }
+    }
+  },
+  "$defs": {
+    "ficha": {
+      "type": "object",
+      "required": ["id", "nombre", "categoria", "marca_modelo", "descripcion", "especificaciones", "compatibilidad", "instalacion", "precauciones"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Identificador de clase; igual al nombre de carpeta del dataset." },
+        "nombre": { "type": "string", "minLength": 3 },
+        "categoria": { "type": "string", "enum": ["Almacenamiento", "Memoria", "Energía"] },
+        "marca_modelo": { "type": "string", "description": "Tomado de la etiqueta física de la pieza." },
+        "descripcion": { "type": "string", "minLength": 20 },
+        "especificaciones": {
+          "type": "object",
+          "minProperties": 3,
+          "additionalProperties": { "type": ["string", "number"] },
+          "description": "Pares clave-valor; las claves varían según el tipo de pieza."
+        },
+        "compatibilidad": { "type": "string", "minLength": 10 },
+        "instalacion": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "precauciones": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "como_distinguir": {
+          "type": "array",
+          "description": "Piezas con las que se confunde visualmente y la pista física para distinguirlas.",
+          "items": {
+            "type": "object",
+            "required": ["id", "pista"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "pista": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

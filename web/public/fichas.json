@@ -1,0 +1,151 @@
+{
+  "version": "0.1.0",
+  "entorno": "Taller de mantenimiento y soporte técnico de computadoras",
+  "productos": [
+    {
+      "id": "hdd25",
+      "nombre": "Disco duro 2.5\" (portátil)",
+      "categoria": "Almacenamiento",
+      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
+      "descripcion": "Disco duro mecánico (HDD) de platos magnéticos en formato de 2.5 pulgadas, el estándar de almacenamiento de laptops antes de la adopción masiva del SSD.",
+      "especificaciones": {
+        "formato": "2.5 pulgadas (≈100 × 69.85 mm)",
+        "grosor": "[COMPLETAR: 7 o 9.5 mm]",
+        "capacidad": "[COMPLETAR]",
+        "interfaz": "SATA (datos 7 pines + alimentación 15 pines)",
+        "velocidad_rotacion": "[COMPLETAR: típicamente 5400 rpm]",
+        "alimentacion": "+5 V (no usa la línea de 12 V)"
+      },
+      "compatibilidad": "Bahías de 2.5\" de laptops y discos externos. En PC de escritorio requiere un adaptador de 2.5\" a 3.5\" o una bahía de 2.5\". Conector SATA estándar.",
+      "instalacion": [
+        "Apagar el equipo y desconectarlo de la corriente (retirar la batería en laptops).",
+        "Descargarse de electricidad estática tocando una superficie metálica conectada a tierra.",
+        "Colocar el disco en la bahía o caddy y fijarlo con sus tornillos.",
+        "Conectar el cable o conector SATA sin forzarlo (tiene forma de L, entra en un solo sentido).",
+        "Encender e inicializar o particionar el disco desde el sistema operativo si es nuevo."
+      ],
+      "precauciones": [
+        "Muy sensible a golpes mientras está funcionando: el cabezal puede rayar los platos.",
+        "No abrir la carcasa: el polvo daña los platos.",
+        "Respaldar los datos antes de manipular un disco en uso."
+      ],
+      "como_distinguir": [
+        { "id": "hdd35", "pista": "Misma apariencia (metal y etiqueta), pero es más delgado y el conector SATA ocupa una fracción mayor del borde corto." },
+        { "id": "ssd25", "pista": "Mismo tamaño y formato, pero el HDD es metálico, pesa más y muestra la placa de circuito en la cara inferior." }
+      ]
+    },
+    {
+      "id": "hdd35",
+      "nombre": "Disco duro 3.5\" (escritorio)",
+      "categoria": "Almacenamiento",
+      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
+      "descripcion": "Disco duro mecánico (HDD) en formato de 3.5 pulgadas, usado en computadoras de escritorio, servidores y NAS. Ofrece más capacidad por menor costo que el SSD, a cambio de velocidad.",
+      "especificaciones": {
+        "formato": "3.5 pulgadas (≈147 × 101.6 × 26.1 mm)",
+        "capacidad": "[COMPLETAR]",
+        "interfaz": "SATA (datos 7 pines + alimentación 15 pines)",
+        "velocidad_rotacion": "[COMPLETAR: típicamente 7200 rpm]",
+        "alimentacion": "+12 V (motor) y +5 V (electrónica)"
+      },
+      "compatibilidad": "Bahías de 3.5\" de gabinetes de escritorio y NAS. No entra en laptops. Necesita un conector de alimentación SATA de la fuente.",
+      "instalacion": [
+        "Apagar el equipo y desconectar la fuente de la corriente.",
+        "Descargarse de electricidad estática.",
+        "Montar el disco en la bahía de 3.5\" con 4 tornillos para reducir las vibraciones.",
+        "Conectar el cable de datos SATA a la placa madre y el de alimentación SATA a la fuente.",
+        "Verificar en la BIOS/UEFI que el disco es detectado."
+      ],
+      "precauciones": [
+        "Sensible a golpes y vibraciones en funcionamiento.",
+        "Pesado (≈400–700 g): no apoyarlo sobre la placa madre.",
+        "No abrir la carcasa."
+      ],
+      "como_distinguir": [
+        { "id": "hdd25", "pista": "Mucho más grueso (≈26 mm contra 7–9.5 mm) y el conector SATA ocupa una fracción menor del borde." }
+      ]
+    },
+    {
+      "id": "ssd25",
+      "nombre": "Unidad de estado sólido SSD 2.5\"",
+      "categoria": "Almacenamiento",
+      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
+      "descripcion": "Unidad de almacenamiento sin partes móviles basada en memoria flash NAND, en formato de 2.5 pulgadas con interfaz SATA. Reemplaza al HDD con mayor velocidad y resistencia a los golpes.",
+      "especificaciones": {
+        "formato": "2.5 pulgadas, 7 mm de grosor",
+        "capacidad": "[COMPLETAR]",
+        "interfaz": "SATA III (6 Gb/s)",
+        "velocidad_lectura": "Hasta ≈550 MB/s (límite de SATA III) [VERIFICAR modelo]",
+        "tecnologia": "Memoria flash NAND, sin partes móviles"
+      },
+      "compatibilidad": "Usa el mismo conector y la misma bahía que un HDD de 2.5\". Compatible con laptops y, con adaptador, con PC de escritorio. Mejora mucho el arranque de equipos antiguos.",
+      "instalacion": [
+        "Apagar el equipo y desconectarlo de la corriente.",
+        "Descargarse de electricidad estática.",
+        "Instalar en la bahía de 2.5\" (o con adaptador en una de 3.5\").",
+        "Conectar los cables SATA de datos y alimentación.",
+        "Si se clona un sistema desde un HDD, verificar la alineación de particiones y que TRIM esté activo."
+      ],
+      "precauciones": [
+        "No desfragmentar: no mejora el rendimiento y consume ciclos de escritura.",
+        "La vida útil se mide en TBW (terabytes escritos); revisar la salud con SMART.",
+        "Sensible a descargas electrostáticas."
+      ],
+      "como_distinguir": [
+        { "id": "hdd25", "pista": "Mismo formato y conector, pero la carcasa es plástica o negra, liviana y sin placa de circuito expuesta." }
+      ]
+    },
+    {
+      "id": "ram_ddr3",
+      "nombre": "Memoria RAM DDR3",
+      "categoria": "Memoria",
+      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
+      "descripcion": "Módulo de memoria de acceso aleatorio dinámica síncrona de tercera generación (DDR3 SDRAM), usado en equipos de aproximadamente 2008 a 2015.",
+      "especificaciones": {
+        "formato": "[COMPLETAR: DIMM 240 pines (escritorio) o SO-DIMM 204 pines (laptop)]",
+        "capacidad": "[COMPLETAR]",
+        "velocidad": "[COMPLETAR: p. ej. PC3-12800 = 1600 MT/s]",
+        "voltaje": "[COMPLETAR: 1.5 V (DDR3) o 1.35 V (DDR3L, etiqueta PC3L)]"
+      },
+      "compatibilidad": "Solo placas madre con ranuras DDR3; la muesca impide insertarla en DDR2 o DDR4. Los módulos DDR3L (1.35 V) suelen funcionar en placas DDR3 de 1.5 V, pero no al revés: algunas laptops solo aceptan DDR3L.",
+      "instalacion": [
+        "Apagar el equipo y desconectarlo de la corriente.",
+        "Descargarse de electricidad estática.",
+        "Abrir las pestañas de la ranura (escritorio) o insertar en ángulo de 30° (laptop).",
+        "Alinear la muesca del módulo con la de la ranura e insertar presionando de forma pareja hasta que trabe.",
+        "Encender y verificar la capacidad detectada en la BIOS/UEFI."
+      ],
+      "precauciones": [
+        "Muy sensible a descargas electrostáticas: sujetar por los bordes.",
+        "No tocar los contactos dorados.",
+        "No forzar: si no entra, la muesca no coincide (generación incorrecta)."
+      ]
+    },
+    {
+      "id": "psu",
+      "nombre": "Fuente de poder ATX",
+      "categoria": "Energía",
+      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
+      "descripcion": "Fuente de alimentación conmutada en formato ATX que convierte la corriente alterna de la red en las tensiones continuas que usan los componentes de la PC.",
+      "especificaciones": {
+        "potencia_nominal": "[COMPLETAR] W",
+        "entrada": "[COMPLETAR: p. ej. 200–240 V CA, 50 Hz]",
+        "salidas": "+12 V, +5 V, +3.3 V, −12 V, +5 VSB",
+        "conectores": "[COMPLETAR: ATX 24 pines, EPS 4+4 (CPU), SATA, Molex, PCIe 6+2]",
+        "certificacion": "[COMPLETAR: 80 PLUS o ninguna]"
+      },
+      "compatibilidad": "Gabinetes con montaje ATX. Verificar que la potencia en +12 V alcance para el procesador y la tarjeta de video. En Bolivia la red es de 230 V / 50 Hz: si tiene selector de voltaje, debe estar en 230 V.",
+      "instalacion": [
+        "Verificar el selector de voltaje (230 V) antes de conectar a la red.",
+        "Atornillar la fuente al gabinete con el ventilador hacia una zona con entrada de aire.",
+        "Conectar el ATX 24 pines y el EPS de CPU a la placa madre.",
+        "Conectar SATA a los discos y PCIe a la tarjeta de video si corresponde.",
+        "Encender con el interruptor trasero y luego con el botón del gabinete."
+      ],
+      "precauciones": [
+        "NO abrir la fuente: los capacitores retienen carga peligrosa aun desconectada.",
+        "Desconectar el cable de red antes de manipular conexiones internas.",
+        "Una fuente de baja calidad o subdimensionada puede dañar otros componentes."
+      ]
+    }
+  ]
+}
