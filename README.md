@@ -13,6 +13,8 @@ Aplicación web que, a partir de una foto tomada con el celular, reconoce una pi
 | `ram_ddr3` | Memoria RAM DDR3 | pieza plana y pequeña |
 | `psu` | Fuente de poder ATX | pieza voluminosa |
 
+**Entregables:** [informe técnico](entregables/Informe_tecnico.docx) · [informe ejecutivo](entregables/Informe_ejecutivo.docx) · [presentación](https://claude.ai/artifact/VjcdaQgJBtjhTFvbfcf8t1) · [checklist del viernes](docs/PASOS_MANANA.md)
+
 ## Cómo funciona
 
 ```mermaid
