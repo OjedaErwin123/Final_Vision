@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Identificador visual de piezas de computadora para un taller de soporte técnico" />
+    <title>Identificador de piezas · Taller de soporte</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Crect x='8' y='9' width='16' height='14' rx='2' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="barra">
+      <div class="marca">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>Identificador de piezas</h1>
+          <p>Taller de mantenimiento y soporte técnico</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="app">
+      <!-- Cargando -->
+      <section id="v-carga" class="vista activa" aria-live="polite">
+        <div class="tarjeta centro">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="carga-texto">Cargando modelo…</p>
+          <div class="progreso"><div id="carga-barra"></div></div>
+        </div>
+      </section>
+
+      <!-- Sin modelo -->
+      <section id="v-sin-modelo" class="vista">
+        <div class="tarjeta">
+          <h2>El modelo aún no está entrenado</h2>
+          <p>Falta la carpeta <code>web/public/modelo/</code>. Corre <code>notebooks/entrenamiento.ipynb</code> en Colab:
+            al final copia el modelo y la galería al repositorio y Vercel vuelve a desplegar.</p>
+          <p class="tenue" id="sin-modelo-detalle"></p>
+        </div>
+      </section>
+
+      <!-- Cámara -->
+      <section id="v-camara" class="vista">
+        <div class="visor" id="visor">
+          <video id="video" playsinline muted autoplay></video>
+          <div class="guia" aria-hidden="true"><span>Lo que ves aquí es lo que se analiza</span></div>
+          <p id="sin-camara" class="sin-camara" hidden>Vista previa no disponible. Usa la cámara del teléfono o sube una foto.</p>
+        </div>
+        <div class="acciones">
+          <button id="b-capturar" class="primario grande">Capturar</button>
+          <div class="fila">
+            <label class="boton secundario">
+              <input id="i-camara" type="file" accept="image/*" capture="environment" hidden />
+              Cámara del teléfono
+            </label>
+            <label class="boton secundario">
+              <input id="i-subir" type="file" accept="image/*" hidden />
+              Subir imagen
+            </label>
+          </div>
+          <p class="tenue pequeno">La app analiza el <strong>cuadrado central</strong> de la foto. Todo se procesa en tu teléfono: la foto no se envía a ningún servidor.</p>
+        </div>
+      </section>
+
+      <!-- Procesando -->
+      <section id="v-procesando" class="vista">
+        <div class="tarjeta centro">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Analizando la imagen…</p>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <section id="v-resultado" class="vista">
+        <div class="tarjeta">
+          <div class="encabezado-resultado">
+            <canvas id="miniatura" width="224" height="224" aria-label="Recorte analizado"></canvas>
+            <div>
+              <p class="etiqueta" id="r-categoria"></p>
+              <h2 id="r-nombre"></h2>
+              <p class="tenue" id="r-modelo"></p>
+            </div>
+          </div>
+          <div class="confianza">
+            <div class="confianza-fila">
+              <span>Confianza (similitud coseno)</span>
+              <strong id="r-confianza"></strong>
+            </div>
+            <div class="medidor" aria-hidden="true">
+              <div id="r-medidor"></div>
+              <span id="r-umbral" class="umbral"></span>
+            </div>
+            <p class="tenue pequeno" id="r-detalle"></p>
+          </div>
+        </div>
+
+        <div class="tarjeta" id="r-ficha"></div>
+
+        <button id="b-otro" class="primario grande pegado">Escanear otro producto</button>
+      </section>
+
+      <!-- No reconocido -->
+      <section id="v-no" class="vista">
+        <div class="tarjeta alerta">
+          <div class="encabezado-resultado">
+            <canvas id="miniatura-no" width="224" height="224"></canvas>
+            <div>
+              <p class="etiqueta">Sin coincidencia</p>
+              <h2>Producto no reconocido</h2>
+            </div>
+          </div>
+          <p id="n-detalle"></p>
+          <ul class="consejos">
+            <li>Centra la pieza y acércate para que ocupe buena parte del cuadro.</li>
+            <li>Busca luz pareja, sin reflejos fuertes sobre la etiqueta.</li>
+            <li>Este sistema solo reconoce: <span id="n-lista"></span>.</li>
+          </ul>
+        </div>
+        <button id="b-reintentar" class="primario grande pegado">Intentar con otra foto</button>
+      </section>
+
+      <!-- Diagnóstico -->
+      <section id="v-diag" class="vista">
+        <div class="tarjeta">
+          <h2>Diagnóstico</h2>
+          <p class="tenue pequeno">Paridad de preprocesamiento con Python y latencia en este dispositivo.</p>
+          <button id="b-diag" class="primario">Ejecutar pruebas</button>
+          <pre id="diag-salida">—</pre>
+          <button id="b-diag-copiar" class="secundario">Copiar resultados</button>
+          <a class="boton secundario" href="./">Volver a la app</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <span id="pie-info"></span>
+      <a href="?diag=1">Diagnóstico</a>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
