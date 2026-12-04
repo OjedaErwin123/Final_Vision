@@ -65,6 +65,15 @@ def test_escribir_web(modelos, tmp_path):
     assert len(json.loads((tmp_path / "paridad.json").read_text())["embedding"]) == 768
 
 
+def test_cuantizacion_por_canal(modelos):
+    enc, fp32, _, rutas, d = modelos
+    pc = exportar.cuantizar(fp32, d / "encoder_int8_pc.onnx", por_canal=True)
+    assert pc.stat().st_size < fp32.stat().st_size / 3.5
+    ref = embeddings.extraer(enc, rutas, dispositivo="cpu")["cls_mean"]
+    e = exportar.embeddings_onnx(exportar.sesion_ort(pc), rutas)
+    assert exportar.paridad(ref, e)["coseno_min"] > 0.9
+
+
 def test_latencia_ort(modelos):
     _, _, int8, _, _ = modelos
     t = exportar.latencia_ort(exportar.sesion_ort(int8), repeticiones=3)

@@ -52,10 +52,16 @@ def _unificar_pesos(ruta: Path):
     onnx.save_model(m, str(ruta), save_as_external_data=False)
 
 
-def cuantizar(ruta_fp32: str | Path, ruta_int8: str | Path) -> Path:
+def cuantizar(ruta_fp32: str | Path, ruta_int8: str | Path, por_canal: bool = False) -> Path:
+    """Cuantización dinámica int8 de pesos.
+
+    por_canal=True usa una escala por fila de cada matriz de pesos en lugar de
+    una por tensor: en un ViT las filas tienen rangos muy distintos y una sola
+    escala desperdicia resolución en las de rango chico.
+    """
     from onnxruntime.quantization import QuantType, quantize_dynamic
 
-    quantize_dynamic(str(ruta_fp32), str(ruta_int8), weight_type=QuantType.QInt8)
+    quantize_dynamic(str(ruta_fp32), str(ruta_int8), weight_type=QuantType.QInt8, per_channel=por_canal)
     return Path(ruta_int8)
 
 

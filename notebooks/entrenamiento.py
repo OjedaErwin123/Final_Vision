@@ -50,7 +50,7 @@ FAR_OBJETIVO = 0.05      # aceptación falsa máxima sobre negativos de validaci
 VISTAS_AUMENTADAS = 2    # vistas aumentadas por foto de entrenamiento (para la variante +aug)
 EPOCAS_MOBILENET = 15
 USAR_CLIP = True
-UMBRAL_PARIDAD_INT8 = 0.99
+TOLERANCIA_F1_INT8 = 0.01  # pérdida máxima de F1 abierto (validación) aceptada por usar int8
 
 # %% [markdown]
 # ## 0. Entorno
@@ -141,6 +141,8 @@ va = conoc[conoc.split == "val"].reset_index(drop=True)
 te = conoc[conoc.split == "test"].reset_index(drop=True)
 neg_va = df[df.negativo & (df.split != "test")].reset_index(drop=True)  # negativos S1-S3: no se usan para entrenar
 neg_te = df[df.negativo & (df.split == "test")].reset_index(drop=True)
+SES_VAL = "+".join(sorted(va.sesion.unique())) or "val"
+SES_TEST = "+".join(sorted(te.sesion.unique())) or "test"
 print(f"train {len(tr)} | val {len(va)} | test {len(te)} | negativos val {len(neg_va)} | negativos test {len(neg_te)}")
 faltan = [n for n, d in [("entrenamiento", tr), ("validación", va), ("prueba", te),
                          ("negativos de validación", neg_va), ("negativos de prueba", neg_te)] if len(d) == 0]
@@ -167,7 +169,7 @@ E_aug = [emb(tr.ruta, aumentos.aumento_galeria(config.SEMILLA + i)) for i in ran
 print({k: v["cls"].shape for k, v in E.items()})
 
 # %% [markdown]
-# ## 3. Selección del método en validación (S3)
+# ## 3. Selección del método en validación
 #
 # Para cada combinación se ajusta la galería con S1+S2, se calibra τ con los negativos de validación y se mide el
 # **F1 macro de conjunto abierto** (5 clases + "desconocido") en S3. Gana el mayor F1; desempata el AUROC.
@@ -196,7 +198,7 @@ for variante in embeddings.VARIANTES:
 cand = pd.DataFrame(candidatos).sort_values(["f1_abierto_val", "auroc_val"], ascending=False).reset_index(drop=True)
 display(cand)
 cand.to_csv(SAL / "seleccion_validacion.csv", index=False)
-figuras.seleccion_k(candidatos, "Selección del método en validación (S3)", FIG / "seleccion_validacion.png")
+figuras.seleccion_k(candidatos, f"Selección del método en validación ({SES_VAL})", FIG / "seleccion_validacion.png")
 mejor = cand.iloc[0].to_dict()
 R["seleccion"] = dict(mejor=mejor, candidatos=candidatos)
 print("Elegido:", mejor)
@@ -233,29 +235,52 @@ if USAR_CLIP:
     T_clip = lineas_base.clip_texto(clip_m, clip_tok, CLASES)
 
 # %% [markdown]
-# ## 7. Exportación a ONNX, cuantización y paridad
+# ## 7. Exportación a ONNX, cuantización y elección del modelo desplegado
 #
-# A partir de aquí el modelo principal se evalúa **con el mismo archivo ONNX que corre en la app**.
+# Se exportan tres versiones: fp32 (≈87 MB), int8 por tensor y int8 por canal (≈22 MB). La paridad con PyTorch se
+# reporta, pero **la decisión se toma en validación**: se elige el modelo más chico cuyo F1 abierto en validación no
+# empeore más de `TOLERANCIA_F1_INT8` frente a fp32, con galería y τ recalculados con ESE modelo. A partir de aquí todo
+# se evalúa con el mismo archivo ONNX que corre en la app.
 
 # %%
 ONNX_DIR = SAL / "onnx"
 enc_final = embeddings.EncoderDinov2(hf, V)  # mismo backbone, variante elegida
 fp32 = exportar.exportar_onnx(enc_final, ONNX_DIR / "encoder_fp32.onnx")
-int8 = exportar.cuantizar(fp32, ONNX_DIR / "encoder_int8.onnx")
-s32, s8 = exportar.sesion_ort(fp32), exportar.sesion_ort(int8)
+modelos_onnx = {
+    "fp32": fp32,
+    "int8": exportar.cuantizar(fp32, ONNX_DIR / "encoder_int8.onnx"),
+    "int8_por_canal": exportar.cuantizar(fp32, ONNX_DIR / "encoder_int8_por_canal.onnx", por_canal=True),
+}
+sesiones = {k: exportar.sesion_ort(v) for k, v in modelos_onnx.items()}
+tamanos = {k: v.stat().st_size / 1e6 for k, v in modelos_onnx.items()}
 
 muestra = va.ruta.tolist()[:40]
 ref = embeddings.extraer(enc_final, muestra, dispositivo=DISP)[V]
-par32 = exportar.paridad(ref, exportar.embeddings_onnx(s32, muestra))
-par8 = exportar.paridad(ref, exportar.embeddings_onnx(s8, muestra))
-usar_int8 = par8["coseno_min"] >= UMBRAL_PARIDAD_INT8
-sesion = s8 if usar_int8 else s32
-ruta_modelo = int8 if usar_int8 else fp32
-R["exportacion"] = dict(
-    paridad_fp32=par32, paridad_int8=par8, elegido="int8" if usar_int8 else "fp32",
-    tam_fp32_mb=fp32.stat().st_size / 1e6, tam_int8_mb=int8.stat().st_size / 1e6,
-)
-print(json.dumps(R["exportacion"], indent=1))
+paridades = {k: exportar.paridad(ref, exportar.embeddings_onnx(s, muestra)) for k, s in sesiones.items()}
+
+cache, val_onnx = {}, {}
+for k, s in sesiones.items():
+    c = dict(tr=exportar.embeddings_onnx(s, tr.ruta.tolist()),
+             va=exportar.embeddings_onnx(s, va.ruta.tolist()),
+             neg_va=exportar.embeddings_onnx(s, neg_va.ruta.tolist()))
+    c["aug"] = [exportar.embeddings_onnx(s, tr.ruta.tolist(), aumentos.aumento_galeria(config.SEMILLA + i))
+                for i in range(VISTAS_AUMENTADAS)] if mejor["aug"] else []
+    cache[k] = c
+    Xk = np.concatenate([c["tr"]] + c["aug"])
+    yk = np.concatenate([tr.y.to_numpy()] * (1 + len(c["aug"])))
+    gk = galeria.GaleriaCoseno(mejor["metodo_id"], int(mejor["k"])).ajustar(Xk, yk, CLASES)
+    tau_k, m_k, au_k, _ = evaluar_galeria(gk, c["va"], va.y, c["neg_va"])
+    val_onnx[k] = dict(f1_abierto_val=m_k["f1_macro_abierto"], auroc_val=au_k, tau=tau_k,
+                       far_val=m_k["far_negativos"], aceptadas_correctas_val=m_k["aceptadas_correctas"], mb=tamanos[k])
+
+ref_f1 = val_onnx["fp32"]["f1_abierto_val"]
+admisibles = [k for k in modelos_onnx if val_onnx[k]["f1_abierto_val"] >= ref_f1 - TOLERANCIA_F1_INT8]
+ELEGIDO = min(admisibles, key=lambda k: tamanos[k])
+sesion, ruta_modelo = sesiones[ELEGIDO], modelos_onnx[ELEGIDO]
+R["exportacion"] = dict(paridad=paridades, validacion=val_onnx, elegido=ELEGIDO, tamanos_mb=tamanos,
+                        tolerancia_f1=TOLERANCIA_F1_INT8)
+display(pd.DataFrame({k: {**val_onnx[k], "coseno_min_vs_pytorch": paridades[k]["coseno_min"]} for k in modelos_onnx}).T.round(4))
+print("Modelo desplegado:", ELEGIDO, f"({tamanos[ELEGIDO]:.1f} MB)")
 
 # %% [markdown]
 # ### Recalibración con el modelo desplegado
@@ -265,9 +290,8 @@ def emb_onnx(rutas, transform=None):
     return exportar.embeddings_onnx(sesion, list(rutas), transform=transform)
 
 
-F_tr = emb_onnx(tr.ruta)
-F_aug = [emb_onnx(tr.ruta, aumentos.aumento_galeria(config.SEMILLA + i)) for i in range(VISTAS_AUMENTADAS)] if mejor["aug"] else []
-F_va, F_neg_va = emb_onnx(va.ruta), emb_onnx(neg_va.ruta)
+F_tr, F_aug = cache[ELEGIDO]["tr"], cache[ELEGIDO]["aug"]
+F_va, F_neg_va = cache[ELEGIDO]["va"], cache[ELEGIDO]["neg_va"]
 F_te, F_neg_te = emb_onnx(te.ruta), emb_onnx(neg_te.ruta)
 
 Xg = np.concatenate([F_tr] + F_aug)
@@ -275,10 +299,10 @@ yg = np.concatenate([tr.y.to_numpy()] * (1 + len(F_aug)))
 G = galeria.GaleriaCoseno(mejor["metodo_id"], int(mejor["k"])).ajustar(Xg, yg, CLASES)
 TAU, m_val, auroc_val, (pc_va, cc_va, pn_va, cn_va) = evaluar_galeria(G, F_va, va.y, F_neg_va)
 print(f"τ = {TAU:.4f} | validación: {m_val['aceptadas_correctas']:.1%} aceptadas correctas, FAR {m_val['far_negativos']:.1%}, AUROC {auroc_val:.3f}")
-figuras.rechazo(cc_va, cn_va, TAU, "Calibración del umbral (validación, S3)", FIG / "rechazo_validacion.png")
+figuras.rechazo(cc_va, cn_va, TAU, f"Calibración del umbral (validación, {SES_VAL})", FIG / "rechazo_validacion.png")
 
 # %% [markdown]
-# ## 8. Evaluación final en la sesión de prueba S4
+# ## 8. Evaluación final en la sesión de prueba
 
 # %%
 def resumen_modelo(nombre, pred_te, conf_te, pred_neg, conf_neg, tau):
@@ -293,7 +317,7 @@ res = {}
 # Principal
 pt, ct, P_te = G.predecir(F_te)
 pn, cn, _ = G.predecir(F_neg_te)
-res["principal"] = resumen_modelo(f"DINOv2 + {G.nombre()} coseno ({V}{', +aug' if mejor['aug'] else ''}) [{R['exportacion']['elegido']}]", pt, ct, pn, cn, TAU)
+res["principal"] = resumen_modelo(f"DINOv2 + {G.nombre()} coseno ({V}{', +aug' if mejor['aug'] else ''}) [{ELEGIDO}]", pt, ct, pn, cn, TAU)
 
 # Sonda softmax (τ calibrado igual, sobre su propia probabilidad)
 _, cs_va_neg, _ = lineas_base.predecir_softmax(sonda, E["neg_va"][V])
@@ -339,15 +363,15 @@ comp.to_csv(SAL / "comparacion_prueba.csv", index=False)
 
 # %%
 figuras.matriz_confusion(res["principal"]["cerrado"]["matriz"], NOMBRES, NOMBRES,
-                         "Modelo principal — conjunto cerrado (S4)", FIG / "confusion_cerrado_principal.png")
+                         f"Modelo principal — conjunto cerrado ({SES_TEST})", FIG / "confusion_cerrado_principal.png")
 figuras.matriz_confusion(res["principal"]["abierto"]["matriz"], NOMBRES + ["objeto ajeno"], NOMBRES + ["no reconocido"],
-                         f"Modelo principal — conjunto abierto, τ = {TAU:.3f} (S4)", FIG / "confusion_abierto_principal.png")
+                         f"Modelo principal — conjunto abierto, τ = {TAU:.3f} ({SES_TEST})", FIG / "confusion_abierto_principal.png")
 figuras.matriz_confusion(res["mobilenet"]["cerrado"]["matriz"], NOMBRES, NOMBRES,
-                         "MobileNetV3 — conjunto cerrado (S4)", FIG / "confusion_cerrado_mobilenet.png")
+                         f"MobileNetV3 — conjunto cerrado ({SES_TEST})", FIG / "confusion_cerrado_mobilenet.png")
 if USAR_CLIP:
     figuras.matriz_confusion(res["clip"]["cerrado"]["matriz"], NOMBRES, NOMBRES,
-                             "CLIP zero-shot — conjunto cerrado (S4)", FIG / "confusion_cerrado_clip.png")
-figuras.rechazo(ct, cn, TAU, "Rechazo en prueba (S4)", FIG / "rechazo_prueba.png")
+                             f"CLIP zero-shot — conjunto cerrado ({SES_TEST})", FIG / "confusion_cerrado_clip.png")
+figuras.rechazo(ct, cn, TAU, f"Rechazo en prueba ({SES_TEST})", FIG / "rechazo_prueba.png")
 
 trio = [CLASES.index(c) for c in ("hdd25", "hdd35", "ssd25")]
 R["trio"] = {}
@@ -365,10 +389,10 @@ pt_rech = galeria.aplicar_rechazo(pt, ct, TAU, K)
 mal = np.nonzero(pt_rech != te.y.to_numpy())[0]
 etq = NOMBRES + ["no reconocido"]
 figuras.galeria_errores(te.ruta.iloc[mal].tolist(), [NOMBRES[i] for i in te.y.iloc[mal]], [etq[i] for i in pt_rech[mal]],
-                        ct[mal], "Errores del modelo principal en S4", FIG / "errores_prueba.png")
+                        ct[mal], f"Errores del modelo principal en {SES_TEST}", FIG / "errores_prueba.png")
 fa = np.nonzero(galeria.aplicar_rechazo(pn, cn, TAU, K) != K)[0]
 figuras.galeria_errores(neg_te.ruta.iloc[fa].tolist(), ["ajeno"] * len(fa), [NOMBRES[i] for i in pn[fa]], cn[fa],
-                        "Objetos ajenos aceptados por error (S4)", FIG / "falsos_aceptados.png")
+                        f"Objetos ajenos aceptados por error ({SES_TEST})", FIG / "falsos_aceptados.png")
 R["errores"] = dict(conocidas_mal=[te.ruta.iloc[i] for i in mal], ajenos_aceptados=[neg_te.ruta.iloc[i] for i in fa])
 
 # %% [markdown]
@@ -396,8 +420,7 @@ figuras.barras_robustez(rob, "Robustez en S4 (aceptadas y correctas)", FIG / "ro
 
 # %%
 R["latencia_cpu"] = {
-    "DINOv2 ONNX fp32": metricas.latencia(exportar.latencia_ort(s32)),
-    "DINOv2 ONNX int8": metricas.latencia(exportar.latencia_ort(s8)),
+    **{f"DINOv2 ONNX {k}": metricas.latencia(exportar.latencia_ort(s)) for k, s in sesiones.items()},
     "MobileNetV3 PyTorch": metricas.latencia(lineas_base.latencia_torch_cpu(mnet)),
 }
 display(pd.DataFrame(R["latencia_cpu"]).T.round(1))
@@ -442,7 +465,7 @@ def _md(d):
 
 
 lineas = ["# Resumen de resultados", "", f"Modelo desplegado: **{res['principal']['modelo']}**, τ = {TAU:.4f}", "",
-          "## Comparación en prueba (S4)", "", _md(comp.round(3)), "",
+          f"## Comparación en prueba ({SES_TEST})", "", _md(comp.round(3)), "",
           "## Conteo", "", tabla.to_string(), "",
           "## Trío de discos (confusiones, ambos sentidos)", "", pd.DataFrame(R["trio"]).to_string(), "",
           "## Robustez", "", pd.DataFrame(rob).T.round(3).to_string(), "",
