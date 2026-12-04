@@ -1,0 +1,13 @@
+numpy
+pandas
+pillow
+pillow-heif
+scikit-learn
+matplotlib
+torch
+torchvision
+transformers
+onnx
+onnxruntime
+jsonschema
+pytest
