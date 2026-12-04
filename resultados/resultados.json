@@ -1,0 +1,820 @@
+{
+ "conteo": {
+  "S1": {
+   "hdd25": 95,
+   "hdd35": 118,
+   "ssd25": 76,
+   "ram_ddr3": 60,
+   "psu": 110,
+   "negativos": 0,
+   "Total": 459
+  },
+  "S2": {
+   "hdd25": 25,
+   "hdd35": 46,
+   "ssd25": 39,
+   "ram_ddr3": 35,
+   "psu": 37,
+   "negativos": 27,
+   "Total": 209
+  },
+  "S3": {
+   "hdd25": 12,
+   "hdd35": 13,
+   "ssd25": 11,
+   "ram_ddr3": 6,
+   "psu": 14,
+   "negativos": 26,
+   "Total": 82
+  },
+  "Total": {
+   "hdd25": 132,
+   "hdd35": 177,
+   "ssd25": 126,
+   "ram_ddr3": 101,
+   "psu": 161,
+   "negativos": 53,
+   "Total": 750
+  }
+ },
+ "duplicados_entre_splits": 0,
+ "seleccion": {
+  "mejor": {
+   "variante": "cls",
+   "metodo": "1-NN",
+   "k": 1,
+   "metodo_id": "knn",
+   "aug": false,
+   "tau": 0.3590421676635742,
+   "f1_abierto_val": 0.9900653594771242,
+   "auroc_val": 1.0,
+   "aceptadas_correctas_val": 1.0,
+   "far_val": 0.038461538461538464
+  },
+  "candidatos": [
+   {
+    "variante": "cls",
+    "metodo": "prototipo",
+    "k": 1,
+    "metodo_id": "proto",
+    "aug": false,
+    "tau": 0.3042076528072357,
+    "f1_abierto_val": 0.9465081906930951,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 0.9464285714285714,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls",
+    "metodo": "prototipo",
+    "k": 1,
+    "metodo_id": "proto",
+    "aug": true,
+    "tau": 0.304211288690567,
+    "f1_abierto_val": 0.9465081906930951,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 0.9464285714285714,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls",
+    "metodo": "1-NN",
+    "k": 1,
+    "metodo_id": "knn",
+    "aug": false,
+    "tau": 0.3590421676635742,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls",
+    "metodo": "1-NN",
+    "k": 1,
+    "metodo_id": "knn",
+    "aug": true,
+    "tau": 0.3846171200275421,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls",
+    "metodo": "3-NN",
+    "k": 3,
+    "metodo_id": "knn",
+    "aug": false,
+    "tau": 0.34137478470802307,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls",
+    "metodo": "3-NN",
+    "k": 3,
+    "metodo_id": "knn",
+    "aug": true,
+    "tau": 0.359345942735672,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls",
+    "metodo": "5-NN",
+    "k": 5,
+    "metodo_id": "knn",
+    "aug": false,
+    "tau": 0.33312612771987915,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls",
+    "metodo": "5-NN",
+    "k": 5,
+    "metodo_id": "knn",
+    "aug": true,
+    "tau": 0.35324662923812866,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "prototipo",
+    "k": 1,
+    "metodo_id": "proto",
+    "aug": false,
+    "tau": 0.3405967652797699,
+    "f1_abierto_val": 0.930806100217865,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 0.9285714285714286,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "prototipo",
+    "k": 1,
+    "metodo_id": "proto",
+    "aug": true,
+    "tau": 0.3522297143936157,
+    "f1_abierto_val": 0.930806100217865,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 0.9285714285714286,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "1-NN",
+    "k": 1,
+    "metodo_id": "knn",
+    "aug": false,
+    "tau": 0.39463019371032715,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "1-NN",
+    "k": 1,
+    "metodo_id": "knn",
+    "aug": true,
+    "tau": 0.41368991136550903,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "3-NN",
+    "k": 3,
+    "metodo_id": "knn",
+    "aug": false,
+    "tau": 0.37361329793930054,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "3-NN",
+    "k": 3,
+    "metodo_id": "knn",
+    "aug": true,
+    "tau": 0.3955853581428528,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "5-NN",
+    "k": 5,
+    "metodo_id": "knn",
+    "aug": false,
+    "tau": 0.3642151653766632,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   },
+   {
+    "variante": "cls_mean",
+    "metodo": "5-NN",
+    "k": 5,
+    "metodo_id": "knn",
+    "aug": true,
+    "tau": 0.39091894030570984,
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "aceptadas_correctas_val": 1.0,
+    "far_val": 0.038461538461538464
+   }
+  ]
+ },
+ "sonda": {
+  "epocas": 300
+ },
+ "mobilenet": {
+  "hiperparametros": {
+   "epocas": 15,
+   "lr": 0.0003,
+   "lote": 32,
+   "optimizador": "AdamW",
+   "wd": 0.0001,
+   "scheduler": "coseno"
+  }
+ },
+ "exportacion": {
+  "paridad": {
+   "fp32": {
+    "coseno_min": 0.9999998807907104,
+    "coseno_medio": 1.0,
+    "n": 40
+   },
+   "int8": {
+    "coseno_min": 0.9679059982299805,
+    "coseno_medio": 0.9857040643692017,
+    "n": 40
+   },
+   "int8_por_canal": {
+    "coseno_min": 0.983079731464386,
+    "coseno_medio": 0.992932915687561,
+    "n": 40
+   }
+  },
+  "validacion": {
+   "fp32": {
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "tau": 0.359042227268219,
+    "far_val": 0.038461538461538464,
+    "aceptadas_correctas_val": 1.0,
+    "mb": 86.676752
+   },
+   "int8": {
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "tau": 0.38809728622436523,
+    "far_val": 0.038461538461538464,
+    "aceptadas_correctas_val": 1.0,
+    "mb": 22.448683
+   },
+   "int8_por_canal": {
+    "f1_abierto_val": 0.9900653594771242,
+    "auroc_val": 1.0,
+    "tau": 0.36856094002723694,
+    "far_val": 0.038461538461538464,
+    "aceptadas_correctas_val": 1.0,
+    "mb": 22.656403
+   }
+  },
+  "elegido": "int8",
+  "tamanos_mb": {
+   "fp32": 86.676752,
+   "int8": 22.448683,
+   "int8_por_canal": 22.656403
+  },
+  "tolerancia_f1": 0.01
+ },
+ "prueba": {
+  "principal": {
+   "modelo": "DINOv2 + 1-NN coseno (cls) [int8]",
+   "tau": 0.38809728622436523,
+   "auroc": 1.0,
+   "cerrado": {
+    "exactitud": 1.0,
+    "f1_macro": 1.0,
+    "matriz": [
+     [
+      25,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      46,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      39,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      35,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      37
+     ]
+    ]
+   },
+   "abierto": {
+    "aceptadas_correctas": 1.0,
+    "rechazo_conocidas": 0.0,
+    "error_aceptado": 0.0,
+    "far_negativos": 0.07407407407407407,
+    "f1_macro_abierto": 0.9871794871794872,
+    "matriz": [
+     [
+      25,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      46,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      39,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      35,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      37,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      25
+     ]
+    ]
+   }
+  },
+  "sonda": {
+   "modelo": "DINOv2 + sonda lineal softmax",
+   "tau": 0.8704454302787781,
+   "auroc": 0.8774928774928775,
+   "cerrado": {
+    "exactitud": 1.0,
+    "f1_macro": 1.0,
+    "matriz": [
+     [
+      25,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      46,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      39,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      35,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      37
+     ]
+    ]
+   },
+   "abierto": {
+    "aceptadas_correctas": 0.8241758241758241,
+    "rechazo_conocidas": 0.17582417582417584,
+    "error_aceptado": 0.0,
+    "far_negativos": 0.37037037037037035,
+    "f1_macro_abierto": 0.800141811110409,
+    "matriz": [
+     [
+      24,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      46,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      21,
+      0,
+      0,
+      18
+     ],
+     [
+      0,
+      0,
+      0,
+      22,
+      0,
+      13
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      37,
+      0
+     ],
+     [
+      0,
+      10,
+      0,
+      0,
+      0,
+      17
+     ]
+    ]
+   }
+  },
+  "mobilenet": {
+   "modelo": "MobileNetV3-Large fine-tuning (softmax)",
+   "tau": 0.9998553395271301,
+   "auroc": 0.7037037037037037,
+   "cerrado": {
+    "exactitud": 0.8956043956043956,
+    "f1_macro": 0.8834489975765587,
+    "matriz": [
+     [
+      25,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      46,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      39,
+      0,
+      0
+     ],
+     [
+      0,
+      4,
+      0,
+      16,
+      15
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      37
+     ]
+    ]
+   },
+   "abierto": {
+    "aceptadas_correctas": 0.14835164835164835,
+    "rechazo_conocidas": 0.8516483516483516,
+    "error_aceptado": 0.0,
+    "far_negativos": 0.1111111111111111,
+    "f1_macro_abierto": 0.2166224843799279,
+    "matriz": [
+     [
+      9,
+      0,
+      0,
+      0,
+      0,
+      16
+     ],
+     [
+      0,
+      18,
+      0,
+      0,
+      0,
+      28
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      39
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      35
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      37
+     ],
+     [
+      0,
+      3,
+      0,
+      0,
+      0,
+      24
+     ]
+    ]
+   }
+  },
+  "clip": {
+   "modelo": "CLIP ViT-B/32 zero-shot",
+   "tau": 0.8081111907958984,
+   "auroc": 0.8825803825803826,
+   "cerrado": {
+    "exactitud": 0.8186813186813187,
+    "f1_macro": 0.8140819717404394,
+    "matriz": [
+     [
+      25,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      21,
+      22,
+      3,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      39,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      9,
+      26,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      37
+     ]
+    ]
+   },
+   "abierto": {
+    "aceptadas_correctas": 0.34065934065934067,
+    "rechazo_conocidas": 0.6593406593406593,
+    "error_aceptado": 0.0,
+    "far_negativos": 0.0,
+    "f1_macro_abierto": 0.39624788691702606,
+    "matriz": [
+     [
+      3,
+      0,
+      0,
+      0,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      46
+     ],
+     [
+      0,
+      0,
+      30,
+      0,
+      0,
+      9
+     ],
+     [
+      0,
+      0,
+      0,
+      3,
+      0,
+      32
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      26,
+      11
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      27
+     ]
+    ]
+   }
+  }
+ },
+ "trio": {
+  "principal": {
+   "hdd25<->hdd35 (escala)": 0,
+   "hdd25<->ssd25 (forma igual, textura distinta)": 0,
+   "hdd35<->ssd25 (control)": 0
+  },
+  "sonda": {
+   "hdd25<->hdd35 (escala)": 0,
+   "hdd25<->ssd25 (forma igual, textura distinta)": 0,
+   "hdd35<->ssd25 (control)": 0
+  },
+  "mobilenet": {
+   "hdd25<->hdd35 (escala)": 0,
+   "hdd25<->ssd25 (forma igual, textura distinta)": 0,
+   "hdd35<->ssd25 (control)": 0
+  },
+  "clip": {
+   "hdd25<->hdd35 (escala)": 21,
+   "hdd25<->ssd25 (forma igual, textura distinta)": 0,
+   "hdd35<->ssd25 (control)": 3
+  }
+ },
+ "errores": {
+  "conocidas_mal": [],
+  "ajenos_aceptados": [
+   "/content/drive/MyDrive/Final_Vision/s2/negativos/IMG_20261204_172344_026.jpg",
+   "/content/drive/MyDrive/Final_Vision/s2/negativos/IMG_20261204_172349_086.jpg"
+  ]
+ },
+ "robustez": {
+  "original": {
+   "DINOv2 + coseno": 1.0,
+   "MobileNetV3": 0.14835164835164835
+  },
+  "oscura (brillo 40 %)": {
+   "DINOv2 + coseno": 1.0,
+   "MobileNetV3": 0.0989010989010989
+  },
+  "sobreexpuesta (brillo 160 %)": {
+   "DINOv2 + coseno": 1.0,
+   "MobileNetV3": 0.13736263736263737
+  },
+  "desenfoque (gauss r=4 a 1000 px)": {
+   "DINOv2 + coseno": 1.0,
+   "MobileNetV3": 0.17032967032967034
+  },
+  "rotación 30°": {
+   "DINOv2 + coseno": 1.0,
+   "MobileNetV3": 0.06593406593406594
+  },
+  "oclusión 30 %": {
+   "DINOv2 + coseno": 1.0,
+   "MobileNetV3": 0.0
+  },
+  "ruido (σ=20)": {
+   "DINOv2 + coseno": 1.0,
+   "MobileNetV3": 0.15934065934065933
+  }
+ },
+ "latencia_cpu": {
+  "DINOv2 ONNX fp32": {
+   "media_ms": 150.10626883358782,
+   "mediana_ms": 156.94485299991356,
+   "p95_ms": 191.80116260013165,
+   "n": 30
+  },
+  "DINOv2 ONNX int8": {
+   "media_ms": 105.28482293332975,
+   "mediana_ms": 102.79925399936474,
+   "p95_ms": 120.63463344957198,
+   "n": 30
+  },
+  "DINOv2 ONNX int8_por_canal": {
+   "media_ms": 103.84274809991136,
+   "mediana_ms": 103.21788049986935,
+   "p95_ms": 112.61457684922789,
+   "n": 30
+  },
+  "MobileNetV3 PyTorch": {
+   "media_ms": 19.397220900161,
+   "mediana_ms": 19.32689749992278,
+   "p95_ms": 20.924871400802655,
+   "n": 30
+  }
+ },
+ "tau": 0.38809728622436523,
+ "metodo_desplegado": {
+  "variante": "cls",
+  "metodo": "1-NN",
+  "aug": false,
+  "galeria": 459
+ }
+}
