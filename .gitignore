@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# Node
+web/node_modules/
+web/dist/
+# Datos: las fotos viven en Google Drive, no en el repo
+data/raw/
+*.heic
+*.HEIC
+# Varios
+.DS_Store
+Thumbs.db
+.vercel
