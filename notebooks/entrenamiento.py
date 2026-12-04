@@ -41,6 +41,11 @@ MODO_PRUEBA = os.environ.get("VPC_MODO_PRUEBA") == "1"  # True = datos sintétic
 RUTA_DRIVE = "/content/drive/MyDrive/Final_Vision"     # carpeta con raw/ o con un .zip de las fotos
 REPO = "OjedaErwin123/Final_Vision"
 
+# Qué sesión va a cada conjunto. Cada sesión entera va a UN solo conjunto (sin fuga).
+# Necesitas al menos: una de entrenamiento, una de validación y una de prueba,
+# y fotos de "negativos" en validación y en prueba.
+SPLIT = {"S1": "train", "S3": "val", "S2": "test"}
+
 FAR_OBJETIVO = 0.05      # aceptación falsa máxima sobre negativos de validación
 VISTAS_AUMENTADAS = 2    # vistas aumentadas por foto de entrenamiento (para la variante +aug)
 EPOCAS_MOBILENET = 15
@@ -114,7 +119,7 @@ NOMBRES = [config.NOMBRES[c] for c in CLASES]
 # ## 1. Inventario del dataset
 
 # %%
-df = datos.inventario(RAW)
+df = datos.inventario(RAW, split=SPLIT if not MODO_PRUEBA else None)
 tabla = datos.tabla_conteo(df)
 display(tabla)
 tabla.to_csv(SAL / "conteo_por_clase.csv")
@@ -137,6 +142,10 @@ te = conoc[conoc.split == "test"].reset_index(drop=True)
 neg_va = df[df.negativo & (df.split != "test")].reset_index(drop=True)  # negativos S1-S3: no se usan para entrenar
 neg_te = df[df.negativo & (df.split == "test")].reset_index(drop=True)
 print(f"train {len(tr)} | val {len(va)} | test {len(te)} | negativos val {len(neg_va)} | negativos test {len(neg_te)}")
+faltan = [n for n, d in [("entrenamiento", tr), ("validación", va), ("prueba", te),
+                         ("negativos de validación", neg_va), ("negativos de prueba", neg_te)] if len(d) == 0]
+if faltan:
+    raise SystemExit("Faltan fotos para: " + ", ".join(faltan) + ". Revisa SPLIT y las carpetas (tabla de arriba).")
 
 # %% [markdown]
 # ## 2. Embeddings DINOv2

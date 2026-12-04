@@ -15,6 +15,10 @@ from .config import CARPETA_NEGATIVOS, CLASES, EXTENSIONES, SPLIT_POR_SESION
 from .preproceso import cargar_imagen
 
 
+def _tiene_sesiones(c: Path) -> bool:
+    return c.is_dir() and bool({p.name.upper() for p in c.iterdir() if p.is_dir()} & set(SPLIT_POR_SESION))
+
+
 def _carpeta_con_sesiones(raiz: Path) -> Path | None:
     """Busca (hasta 3 niveles) la carpeta que contiene S1..S4."""
     candidatos = [raiz] + [p for p in raiz.rglob("*") if p.is_dir() and len(p.relative_to(raiz).parts) <= 3]
@@ -38,6 +42,8 @@ def localizar_raw(base: str | Path, destino_zip: str | Path = "/content/raw_loca
     import zipfile
 
     base = Path(base)
+    if _tiene_sesiones(base):  # Final_Vision/S1, Final_Vision/S2 ... sin carpeta raw
+        return base
     if (base / "raw").is_dir():
         c = _carpeta_con_sesiones(base / "raw")
         if c is not None:
@@ -58,13 +64,18 @@ def localizar_raw(base: str | Path, destino_zip: str | Path = "/content/raw_loca
     return c
 
 
-def inventario(raw: str | Path) -> pd.DataFrame:
-    """Una fila por foto: ruta, sesion, clase, split, negativo."""
+def inventario(raw: str | Path, split: dict | None = None) -> pd.DataFrame:
+    """Una fila por foto: ruta, sesion, clase, split, negativo.
+
+    split: {sesion: "train"|"val"|"test"}; por defecto config.SPLIT_POR_SESION.
+    Las sesiones que no figuren se ignoran con aviso.
+    """
+    split = {k.upper(): v for k, v in (split or SPLIT_POR_SESION).items()}
     raw = Path(raw)
     filas, ignoradas = [], []
     for ses_dir in sorted(p for p in raw.iterdir() if p.is_dir()):
         sesion = ses_dir.name.upper()
-        if sesion not in SPLIT_POR_SESION:
+        if sesion not in split:
             ignoradas.append(str(ses_dir))
             continue
         for cls_dir in sorted(p for p in ses_dir.iterdir() if p.is_dir()):
@@ -79,7 +90,7 @@ def inventario(raw: str | Path) -> pd.DataFrame:
                             ruta=str(f),
                             sesion=sesion,
                             clase=clase,
-                            split=SPLIT_POR_SESION[sesion],
+                            split=split[sesion],
                             negativo=clase == CARPETA_NEGATIVOS,
                         )
                     )

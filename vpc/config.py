@@ -17,6 +17,7 @@ CARPETA_NEGATIVOS = "negativos"
 DESCONOCIDO = "no_reconocido"
 
 # Split por sesión (nunca aleatorio: evita fuga entre fotos casi gemelas).
+# Sesiones posibles; el notebook puede redefinir qué sesión va a cada conjunto.
 SPLIT_POR_SESION = {"S1": "train", "S2": "train", "S3": "val", "S4": "test"}
 
 # Entrada del modelo

@@ -110,3 +110,13 @@ def test_mayusculas_en_carpetas(tmp_path):
 def test_sin_fotos_error_claro(tmp_path):
     with pytest.raises(FileNotFoundError):
         datos.localizar_raw(tmp_path, destino_zip=tmp_path / "x")
+
+
+def test_sesiones_directas_en_base_y_split_propio(tmp_path):
+    base = tmp_path / "Final_Vision"
+    sintetico.generar(base, por_clase=1, negativos=1)  # S1..S4 directamente en la base, sin raw/
+    (base / "S1").rename(base / "s1")
+    assert datos.localizar_raw(base, destino_zip=tmp_path / "z") == base
+    df = datos.inventario(base, split={"s1": "train", "S2": "test", "S3": "val"})
+    assert set(df.sesion) == {"S1", "S2", "S3"}  # S4 se ignora
+    assert set(df[df.sesion == "S2"].split) == {"test"}
