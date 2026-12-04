@@ -76,7 +76,9 @@ Esto da 30 imágenes por clase en entrenamiento (S1+S2), 15 en validación y 15 
 
 ## 6. Subida a Google Drive
 
-Crear esta estructura en `Mi unidad`:
+**Opción recomendada: un solo .zip.** En la computadora, armar la estructura de abajo (carpeta `raw` con S1–S4 y las 6 carpetas de cada sesión), clic derecho sobre `raw` → *Comprimir* (o *Enviar a → Carpeta comprimida*), y subir ese único archivo a `Mi unidad/Final_Vision/`. El notebook lo encuentra y lo descomprime solo. No importa el nombre del zip ni si adentro está `raw/S1/...` o directamente `S1/...`.
+
+**Alternativa: carpetas en Drive.** Crear esta estructura en `Mi unidad`:
 
 ```
 Final_Vision/

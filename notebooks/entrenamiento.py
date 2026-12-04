@@ -27,8 +27,9 @@
 # 6. Evaluación final en la sesión de prueba **S4** (nunca vista): exactitud, F1 macro, matrices de confusión, rechazo, robustez, latencia.
 # 7. Archivos para la app web y (opcional) `git push` automático.
 #
-# **Antes de correr:** Entorno de ejecución → Cambiar tipo → **GPU T4**. Las fotos deben estar en
-# `Mi unidad/Final_Vision/raw/<S1..S4>/<clase>/` (ver `docs/protocolo_captura.md`).
+# **Antes de correr:** Entorno de ejecución → Cambiar tipo → **GPU T4**. Las fotos pueden estar en Drive de dos formas:
+# carpetas `Mi unidad/Final_Vision/raw/<S1..S4>/<clase>/`, o **un solo .zip** dentro de `Mi unidad/Final_Vision/`
+# con esas carpetas adentro (se descomprime solo). Ver `docs/protocolo_captura.md`.
 #
 # Correr con **Entorno de ejecución → Ejecutar todas**. Tarda ~10–15 min con GPU.
 
@@ -37,7 +38,7 @@ import os
 import sys
 
 MODO_PRUEBA = os.environ.get("VPC_MODO_PRUEBA") == "1"  # True = datos sintéticos y pesos aleatorios (solo para probar el código)
-RUTA_DRIVE = "/content/drive/MyDrive/Final_Vision"     # carpeta con raw/
+RUTA_DRIVE = "/content/drive/MyDrive/Final_Vision"     # carpeta con raw/ o con un .zip de las fotos
 REPO = "OjedaErwin123/Final_Vision"
 
 FAR_OBJETIVO = 0.05      # aceptación falsa máxima sobre negativos de validación
@@ -100,7 +101,8 @@ if MODO_PRUEBA:
     sintetico.generar(Path(RUTA_DRIVE) / "raw", por_clase=6, negativos=6)
     EPOCAS_MOBILENET, USAR_CLIP = 1, False
 
-RAW = Path(RUTA_DRIVE) / "raw"
+RAW = datos.localizar_raw(RUTA_DRIVE, destino_zip="/content/raw_local" if EN_COLAB else "/tmp/raw_local")
+print("Fotos en:", RAW)
 SAL = Path(RUTA_DRIVE) / "salidas"
 FIG = SAL / "figuras"
 FIG.mkdir(parents=True, exist_ok=True)

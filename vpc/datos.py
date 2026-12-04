@@ -15,6 +15,49 @@ from .config import CARPETA_NEGATIVOS, CLASES, EXTENSIONES, SPLIT_POR_SESION
 from .preproceso import cargar_imagen
 
 
+def _carpeta_con_sesiones(raiz: Path) -> Path | None:
+    """Busca (hasta 3 niveles) la carpeta que contiene S1..S4."""
+    candidatos = [raiz] + [p for p in raiz.rglob("*") if p.is_dir() and len(p.relative_to(raiz).parts) <= 3]
+    for c in candidatos:
+        if "__MACOSX" in c.parts:
+            continue
+        hijos = {p.name.upper() for p in c.iterdir() if p.is_dir()}
+        if hijos & set(SPLIT_POR_SESION):
+            return c
+    return None
+
+
+def localizar_raw(base: str | Path, destino_zip: str | Path = "/content/raw_local") -> Path:
+    """Devuelve la carpeta con S1..S4, aceptando dos formas de subir las fotos:
+
+    1. Carpetas en Drive: <base>/raw/S1/hdd25/...
+    2. Un solo zip en <base> (p. ej. raw.zip): se descomprime en `destino_zip`
+       (disco local de Colab, más rápido que leer de Drive). Da igual si el zip
+       contiene raw/S1/..., S1/... o Final_Vision/raw/S1/...
+    """
+    import zipfile
+
+    base = Path(base)
+    if (base / "raw").is_dir():
+        c = _carpeta_con_sesiones(base / "raw")
+        if c is not None:
+            return c
+    zips = sorted(base.glob("*.zip"))
+    if not zips:
+        raise FileNotFoundError(f"No encontré {base}/raw/ con carpetas S1..S4 ni un .zip en {base}")
+    destino = Path(destino_zip)
+    if not destino.exists() or not any(destino.iterdir()):
+        destino.mkdir(parents=True, exist_ok=True)
+        for z in zips:
+            print(f"Descomprimiendo {z.name} ...")
+            with zipfile.ZipFile(z) as zf:
+                zf.extractall(destino)
+    c = _carpeta_con_sesiones(destino)
+    if c is None:
+        raise FileNotFoundError(f"El zip no contiene carpetas S1..S4: {[z.name for z in zips]}")
+    return c
+
+
 def inventario(raw: str | Path) -> pd.DataFrame:
     """Una fila por foto: ruta, sesion, clase, split, negativo."""
     raw = Path(raw)
@@ -25,7 +68,7 @@ def inventario(raw: str | Path) -> pd.DataFrame:
             ignoradas.append(str(ses_dir))
             continue
         for cls_dir in sorted(p for p in ses_dir.iterdir() if p.is_dir()):
-            clase = cls_dir.name
+            clase = cls_dir.name.lower()  # tolera HDD25, Negativos, etc.
             if clase not in CLASES and clase != CARPETA_NEGATIVOS:
                 ignoradas.append(str(cls_dir))
                 continue

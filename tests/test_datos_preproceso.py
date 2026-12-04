@@ -70,3 +70,43 @@ def test_respeta_orientacion_exif(tmp_path):
     ruta = tmp_path / "rotada.jpg"
     img.save(ruta, exif=exif)
     assert preproceso.cargar_imagen(ruta).size == (100, 300)
+
+
+# ---------------- subida como .zip ----------------
+import shutil
+import zipfile
+
+
+def _zip_de(carpeta, zip_path, prefijo):
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        for f in carpeta.rglob("*"):
+            if f.is_file():
+                zf.write(f, prefijo + str(f.relative_to(carpeta)))
+
+
+@pytest.mark.parametrize("prefijo", ["", "raw/", "Final_Vision/raw/"])
+def test_localizar_raw_desde_zip(raw, tmp_path, prefijo):
+    base = tmp_path / "drive"
+    base.mkdir()
+    _zip_de(raw, base / "fotos.zip", prefijo)
+    c = datos.localizar_raw(base, destino_zip=tmp_path / "local")
+    assert len(datos.inventario(c)) == 92
+
+
+def test_localizar_raw_prefiere_carpetas(raw, tmp_path):
+    base = tmp_path / "drive"
+    shutil.copytree(raw, base / "raw")
+    assert datos.localizar_raw(base, destino_zip=tmp_path / "nada") == base / "raw"
+
+
+def test_mayusculas_en_carpetas(tmp_path):
+    r = sintetico.generar(tmp_path / "raw", por_clase=1, negativos=1)
+    (r / "S1" / "hdd25").rename(r / "S1" / "HDD25")
+    (r / "S1" / "negativos").rename(r / "S1" / "Negativos")
+    df = datos.inventario(r)
+    assert {"hdd25", "negativos"} <= set(df[df.sesion == "S1"].clase)
+
+
+def test_sin_fotos_error_claro(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        datos.localizar_raw(tmp_path, destino_zip=tmp_path / "x")
