@@ -59,13 +59,16 @@ def umbral_por_far(puntajes_negativos: np.ndarray, far: float) -> float:
     siguiente puntaje más alto. Con n negativos, la resolución de la FAR es
     1/n (con 75 negativos, 1.3 puntos porcentuales).
     """
-    s = np.sort(np.asarray(puntajes_negativos, np.float64))[::-1]
+    # Se trabaja en float32 (la precisión de los puntajes): si τ se subiera en
+    # float64, al compararlo contra un array float32 numpy lo redondearía de
+    # vuelta al valor del negativo y lo aceptaría.
+    s = np.sort(np.asarray(puntajes_negativos, np.float32))[::-1]
     if len(s) == 0:
         raise ValueError("Se necesitan negativos para calibrar el umbral")
-    permitidos = int(np.floor(far * len(s)))
+    permitidos = int(np.floor(far * len(s) + 1e-9))
     if permitidos >= len(s):
         return float(s[-1])
-    return float(np.nextafter(s[permitidos], np.inf))
+    return float(np.nextafter(s[permitidos], np.float32(np.inf)))
 
 
 def aplicar_rechazo(pred: np.ndarray, conf: np.ndarray, tau: float, desconocido: int) -> np.ndarray:

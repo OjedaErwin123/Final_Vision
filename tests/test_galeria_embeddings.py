@@ -58,6 +58,14 @@ def test_umbral_garantiza_far(far):
     assert np.mean(neg >= tau - 1e-6) > far or far == 0 and np.mean(neg >= tau - 1e-6) > 0
 
 
+@pytest.mark.parametrize("far", [0.0, 0.05, 0.1])
+def test_umbral_con_puntajes_float32(far):
+    neg = np.random.default_rng(3).uniform(0.9, 1.0, 18).astype(np.float32)
+    tau = galeria.umbral_por_far(neg, far)
+    assert np.mean(neg >= tau) <= far  # comparación float32 vs escalar (NEP 50)
+    assert np.mean(neg.astype(np.float64) >= tau) <= far
+
+
 def test_aplicar_rechazo():
     p = galeria.aplicar_rechazo(np.array([0, 1, 2]), np.array([0.9, 0.2, 0.5]), 0.5, desconocido=5)
     assert list(p) == [0, 5, 2]
