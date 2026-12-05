@@ -24,11 +24,11 @@
 # 3. **Umbral de rechazo τ** calibrado con negativos de validación (FAR ≤ 5 %).
 # 4. Líneas base: sonda lineal softmax, MobileNetV3 con fine-tuning y CLIP zero-shot.
 # 5. Exportación a ONNX + cuantización int8 + prueba de paridad.
-# 6. Evaluación final en la sesión de prueba **S4** (nunca vista): exactitud, F1 macro, matrices de confusión, rechazo, robustez, latencia.
+# 6. Evaluación final en la sesión de prueba (nunca vista): exactitud, F1 macro, matrices de confusión, rechazo, robustez, latencia.
 # 7. Archivos para la app web y (opcional) `git push` automático.
 #
 # **Antes de correr:** Entorno de ejecución → Cambiar tipo → **GPU T4**. Las fotos pueden estar en Drive de dos formas:
-# carpetas `Mi unidad/Final_Vision/raw/<S1..S4>/<clase>/`, o **un solo .zip** dentro de `Mi unidad/Final_Vision/`
+# carpetas `Mi unidad/Final_Vision/<s1,s2,s3>/<clase>/` (o dentro de `raw/`), o **un solo .zip** dentro de `Mi unidad/Final_Vision/`
 # con esas carpetas adentro (se descomprime solo). Ver `docs/protocolo_captura.md`.
 #
 # Correr con **Entorno de ejecución → Ejecutar todas**. Tarda ~10–15 min con GPU.
@@ -306,7 +306,7 @@ figuras.rechazo(cc_va, cn_va, TAU, f"Calibración del umbral (validación, {SES_
 
 # %%
 def resumen_modelo(nombre, pred_te, conf_te, pred_neg, conf_neg, tau):
-    """Métricas cerradas (sin rechazo) y abiertas (con τ) en S4."""
+    """Métricas cerradas (sin rechazo) y abiertas (con τ) en la sesión de prueba."""
     cer = metricas.cerrado(te.y, pred_te, K)
     abi = metricas.abierto(te.y, galeria.aplicar_rechazo(pred_te, conf_te, tau, K),
                            galeria.aplicar_rechazo(pred_neg, conf_neg, tau, K), K)
@@ -396,9 +396,9 @@ figuras.galeria_errores(neg_te.ruta.iloc[fa].tolist(), ["ajeno"] * len(fa), [NOM
 R["errores"] = dict(conocidas_mal=[te.ruta.iloc[i] for i in mal], ajenos_aceptados=[neg_te.ruta.iloc[i] for i in fa])
 
 # %% [markdown]
-# ## 9. Robustez: perturbaciones sintéticas sobre S4
+# ## 9. Robustez: perturbaciones sintéticas sobre la sesión de prueba
 #
-# Complementa las condiciones reales de S4 con perturbaciones controladas de luz, foco, ángulo y oclusión.
+# Complementa las condiciones reales de la prueba con perturbaciones controladas de luz, foco, ángulo y oclusión.
 
 # %%
 rob = {}
@@ -411,7 +411,7 @@ for nombre, f in aumentos.PERTURBACIONES.items():
     rob[nombre] = {"DINOv2 + coseno": acc_p, "MobileNetV3": acc_m}
 R["robustez"] = rob
 display(pd.DataFrame(rob).T.round(3))
-figuras.barras_robustez(rob, "Robustez en S4 (aceptadas y correctas)", FIG / "robustez.png")
+figuras.barras_robustez(rob, f"Robustez en {SES_TEST} (aceptadas y correctas)", FIG / "robustez.png")
 
 # %% [markdown]
 # ## 10. Latencia (CPU de Colab)
@@ -513,7 +513,7 @@ if SUBIR:
             ["git", "-C", str(repo_dir), "config", "user.email", "OjedaErwin123@users.noreply.github.com"],
             ["git", "-C", str(repo_dir), "add", "-A"],
             ["git", "-C", str(repo_dir), "commit", "-q", "-m",
-             f"Actualiza modelo entrenado y resultados (τ={TAU:.4f}, exactitud S4={res['principal']['cerrado']['exactitud']:.3f})"],
+             f"Actualiza modelo entrenado y resultados (τ={TAU:.4f}, exactitud {SES_TEST}={res['principal']['cerrado']['exactitud']:.3f})"],
             ["git", "-C", str(repo_dir), "push", "-q"],
         ]
         for c in cmds:

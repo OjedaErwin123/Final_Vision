@@ -13,7 +13,18 @@ Aplicación web que, a partir de una foto tomada con el celular, reconoce una pi
 | `ram_ddr3` | Memoria RAM DDR3 | pieza plana y pequeña |
 | `psu` | Fuente de poder ATX | pieza voluminosa |
 
-**Entregables:** [informe técnico](entregables/Informe_tecnico.docx) · [informe ejecutivo](entregables/Informe_ejecutivo.docx) · [presentación](https://claude.ai/artifact/VjcdaQgJBtjhTFvbfcf8t1) · [checklist del viernes](docs/PASOS_MANANA.md)
+**App:** https://final-vision-omega.vercel.app · **Entregables:** [informe técnico](entregables/Informe_tecnico.docx) · [informe ejecutivo](entregables/Informe_ejecutivo.docx) · [presentación](https://claude.ai/artifact/VjcdaQgJBtjhTFvbfcf8t1) · [resultados](resultados/resumen.md)
+
+## Resultados (sesión de prueba `s2`, nunca usada para ajustar nada)
+
+| Modelo | Exactitud | F1 macro | Conocidas aceptadas | FAR ajenos | AUROC |
+|---|---|---|---|---|---|
+| **DINOv2 + 1-NN coseno (int8, desplegado)** | **1.00** | **1.00** | **100 %** | **7.4 %** | **1.00** |
+| DINOv2 + sonda softmax | 1.00 | 1.00 | 82 % | 37 % | 0.88 |
+| MobileNetV3 fine-tuning | 0.90 | 0.88 | 15 % | 11 % | 0.70 |
+| CLIP zero-shot | 0.82 | 0.81 | 34 % | 0 % | 0.88 |
+
+Con las mismas características DINOv2, el rechazo por similitud coseno separa piezas y objetos ajenos de forma perfecta (AUROC 1.00), frente a 0.88 de la probabilidad softmax. Los dos objetos ajenos aceptados son fotos del mismo DVD-R, que el modelo confunde con el plato de un HDD 2.5". Detalle completo en [`resultados/resumen.md`](resultados/resumen.md).
 
 ## Cómo funciona
 
@@ -57,7 +68,7 @@ vpc/                       paquete de Python usado por el notebook
   figuras.py               figuras del informe
   sintetico.py             dataset sintético para probar el código
 web/                       app (Vite + ONNX Runtime Web) — se despliega en Vercel
-  public/fichas.json       base de fichas (5 piezas)
+  public/fichas.json       base de fichas (5 piezas, características típicas por categoría)
   public/modelo/           modelo y galería (los genera el notebook)
   src/preproceso.js        réplica bit a bit del preprocesamiento de Python
   src/modelo.js            carga del modelo y clasificación
@@ -73,10 +84,10 @@ resultados/                métricas y figuras (las sube el notebook)
 Seguir [`docs/protocolo_captura.md`](docs/protocolo_captura.md) y subirlas a Google Drive con esta estructura:
 
 ```
-Mi unidad/Final_Vision/raw/S1/hdd25/*.jpg   ...   raw/S4/negativos/*.jpg
+Mi unidad/Final_Vision/s1/hdd25/*.jpg   ...   s3/negativos/*.jpg
 ```
 
-Sesiones: **S1–S2** entrenamiento (galería), **S3** validación (elección del método y de τ), **S4** prueba (solo para el resultado final). El split es **por sesión**, nunca aleatorio, para que no haya fuga entre fotos casi idénticas.
+Sesiones: **s1** entrenamiento (galería), **s3** validación (elección del método y de τ), **s2** prueba (solo para el resultado final). El split es **por sesión**, nunca aleatorio, para que no haya fuga entre fotos casi idénticas. Se configura con la variable `SPLIT` al inicio del notebook.
 
 ### 2. Entrenamiento y evaluación (Google Colab)
 
@@ -111,7 +122,7 @@ Abrir `https://<tu-app>.vercel.app/?diag=1` → **Ejecutar pruebas**. Reporta:
 
 ```bash
 pip install -r requirements.txt
-pytest                                   # 53 tests; la prueba lenta del notebook: VPC_LENTO=1 pytest tests/test_notebook.py
+pytest                                   # 62 tests; la prueba lenta del notebook: VPC_LENTO=1 pytest tests/test_notebook.py
 VPC_MODO_PRUEBA=1 python notebooks/entrenamiento.py   # pipeline completo con datos sintéticos
 
 cd web && npm install && npm run dev     # app en http://localhost:5173
