@@ -65,10 +65,13 @@ async function volverACamara() {
 
 // ------------------------------------------------------------ reconocimiento
 async function procesar(obtenerPixeles) {
-  mostrar("v-procesando");
-  detenerCamara();
   try {
+    // Primero se leen los píxeles y DESPUÉS se apaga la cámara: si se apaga antes,
+    // el <video> ya no tiene cuadro y se captura una imagen negra.
     const { rgba, ancho, alto } = await obtenerPixeles();
+    detenerCamara();
+    mostrar("v-procesando");
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); // pinta "Analizando…"
     const r = await modelo.reconocer(rgba, ancho, alto);
     historialMs.push(r.ms);
     if (r.aceptado) mostrarResultado(r);

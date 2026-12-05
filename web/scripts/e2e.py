@@ -1,6 +1,6 @@
 """Prueba de punta a punta de la app en Chrome headless (Playwright).
 
-Uso:  python web/scripts/e2e.py foto_conocida.jpg foto_ajena.jpg [carpeta_capturas]
+Uso:  python web/scripts/e2e.py foto_conocida.jpg foto_ajena.jpg [carpeta_capturas] [video.y4m para la cámara]
 Requiere el modelo en web/public/modelo/ y el servidor de vista previa corriendo.
 Verifica: paridad con Python, latencia, ficha, retorno, rechazo y captura de cámara.
 """
@@ -15,7 +15,8 @@ errores = []
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=[
-        "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
+        "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"]
+        + ([f"--use-file-for-fake-video-capture={sys.argv[4]}"] if len(sys.argv) > 4 else []))
     ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, permissions=["camera"])
     pg = ctx.new_page()
     pg.on("console", lambda m: m.type == "error" and errores.append(m.text))
@@ -60,7 +61,14 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     pg.click("#b-capturar")
     pg.wait_for_selector("#v-resultado.activa, #v-no.activa", timeout=60000)
-    print("captura de cámara ->", pg.evaluate("document.querySelector('.vista.activa').id"))
+    vista = pg.evaluate("document.querySelector('.vista.activa').id")
+    # El recorte analizado no puede ser una imagen negra (bug de capturar con la cámara apagada)
+    media = pg.evaluate("""(id) => { const c = document.getElementById(id);
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0;
+        for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2]; return s / (d.length / 4) / 3; }""",
+        "miniatura" if vista == "v-resultado" else "miniatura-no")
+    print("captura de cámara ->", vista, f"| brillo medio del recorte {media:.0f}")
+    assert media > 10, "la captura de la cámara salió negra"
     b.close()
 
 print("errores de consola:", errores or "ninguno")
