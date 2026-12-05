@@ -1,21 +1,25 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "entorno": "Taller de mantenimiento y soporte técnico de computadoras",
   "productos": [
     {
       "id": "hdd25",
       "nombre": "Disco duro 2.5\" (portátil)",
       "categoria": "Almacenamiento",
-      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
       "descripcion": "Disco duro mecánico (HDD) de platos magnéticos en formato de 2.5 pulgadas, el estándar de almacenamiento de laptops antes de la adopción masiva del SSD.",
       "especificaciones": {
-        "formato": "2.5 pulgadas (≈100 × 69.85 mm)",
-        "grosor": "[COMPLETAR: 7 o 9.5 mm]",
-        "capacidad": "[COMPLETAR]",
-        "interfaz": "SATA (datos 7 pines + alimentación 15 pines)",
-        "velocidad_rotacion": "[COMPLETAR: típicamente 5400 rpm]",
-        "alimentacion": "+5 V (no usa la línea de 12 V)"
+        "Formato": "2.5 pulgadas (≈100 × 69.85 mm)",
+        "Grosor": "7 mm o 9.5 mm (algunos de alta capacidad, 15 mm)",
+        "Capacidad": "típicamente 250 GB a 2 TB",
+        "Interfaz": "SATA (datos 7 pines + alimentación 15 pines), hasta 6 Gb/s",
+        "Velocidad de rotación": "5400 o 7200 rpm",
+        "Alimentación": "+5 V (no usa la línea de 12 V)"
       },
+      "revisar_etiqueta": [
+        "Capacidad (GB o TB).",
+        "Velocidad de rotación (rpm).",
+        "Grosor: un disco de 9.5 mm no entra en una bahía de 7 mm."
+      ],
       "compatibilidad": "Bahías de 2.5\" de laptops y discos externos. En PC de escritorio requiere un adaptador de 2.5\" a 3.5\" o una bahía de 2.5\". Conector SATA estándar.",
       "instalacion": [
         "Apagar el equipo y desconectarlo de la corriente (retirar la batería en laptops).",
@@ -30,23 +34,34 @@
         "Respaldar los datos antes de manipular un disco en uso."
       ],
       "como_distinguir": [
-        { "id": "hdd35", "pista": "Misma apariencia (metal y etiqueta), pero es más delgado y el conector SATA ocupa una fracción mayor del borde corto." },
-        { "id": "ssd25", "pista": "Mismo tamaño y formato, pero el HDD es metálico, pesa más y muestra la placa de circuito en la cara inferior." }
+        {
+          "id": "hdd35",
+          "pista": "Misma apariencia (metal y etiqueta), pero es más delgado y el conector SATA ocupa una fracción mayor del borde corto."
+        },
+        {
+          "id": "ssd25",
+          "pista": "Mismo tamaño y formato, pero el HDD es metálico, pesa más y muestra la placa de circuito en la cara inferior."
+        }
       ]
     },
     {
       "id": "hdd35",
       "nombre": "Disco duro 3.5\" (escritorio)",
       "categoria": "Almacenamiento",
-      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
       "descripcion": "Disco duro mecánico (HDD) en formato de 3.5 pulgadas, usado en computadoras de escritorio, servidores y NAS. Ofrece más capacidad por menor costo que el SSD, a cambio de velocidad.",
       "especificaciones": {
-        "formato": "3.5 pulgadas (≈147 × 101.6 × 26.1 mm)",
-        "capacidad": "[COMPLETAR]",
-        "interfaz": "SATA (datos 7 pines + alimentación 15 pines)",
-        "velocidad_rotacion": "[COMPLETAR: típicamente 7200 rpm]",
-        "alimentacion": "+12 V (motor) y +5 V (electrónica)"
+        "Formato": "3.5 pulgadas (≈147 × 101.6 × 26.1 mm)",
+        "Capacidad": "típicamente 500 GB a más de 20 TB",
+        "Interfaz": "SATA (datos 7 pines + alimentación 15 pines), hasta 6 Gb/s",
+        "Velocidad de rotación": "5400, 5900 o 7200 rpm",
+        "Caché": "32 a 256 MB",
+        "Alimentación": "+12 V (motor) y +5 V (electrónica)"
       },
+      "revisar_etiqueta": [
+        "Capacidad (GB o TB).",
+        "Velocidad de rotación (rpm).",
+        "Si es CMR o SMR, en discos para NAS o RAID (SMR rinde peor en escrituras continuas)."
+      ],
       "compatibilidad": "Bahías de 3.5\" de gabinetes de escritorio y NAS. No entra en laptops. Necesita un conector de alimentación SATA de la fuente.",
       "instalacion": [
         "Apagar el equipo y desconectar la fuente de la corriente.",
@@ -61,22 +76,29 @@
         "No abrir la carcasa."
       ],
       "como_distinguir": [
-        { "id": "hdd25", "pista": "Mucho más grueso (≈26 mm contra 7–9.5 mm) y el conector SATA ocupa una fracción menor del borde." }
+        {
+          "id": "hdd25",
+          "pista": "Mucho más grueso (≈26 mm contra 7–9.5 mm) y el conector SATA ocupa una fracción menor del borde."
+        }
       ]
     },
     {
       "id": "ssd25",
       "nombre": "Unidad de estado sólido SSD 2.5\"",
       "categoria": "Almacenamiento",
-      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
       "descripcion": "Unidad de almacenamiento sin partes móviles basada en memoria flash NAND, en formato de 2.5 pulgadas con interfaz SATA. Reemplaza al HDD con mayor velocidad y resistencia a los golpes.",
       "especificaciones": {
-        "formato": "2.5 pulgadas, 7 mm de grosor",
-        "capacidad": "[COMPLETAR]",
-        "interfaz": "SATA III (6 Gb/s)",
-        "velocidad_lectura": "Hasta ≈550 MB/s (límite de SATA III) [VERIFICAR modelo]",
-        "tecnologia": "Memoria flash NAND, sin partes móviles"
+        "Formato": "2.5 pulgadas, 7 mm de grosor",
+        "Capacidad": "típicamente 120 GB a 4 TB",
+        "Interfaz": "SATA III (6 Gb/s)",
+        "Velocidad de lectura": "hasta ≈550 MB/s (límite de SATA III)",
+        "Tecnología": "memoria flash NAND (TLC o QLC en la mayoría), sin partes móviles",
+        "Resistencia": "se mide en TBW (terabytes escritos)"
       },
+      "revisar_etiqueta": [
+        "Capacidad (GB o TB).",
+        "Que diga SATA: un SSD M.2 NVMe no usa este conector."
+      ],
       "compatibilidad": "Usa el mismo conector y la misma bahía que un HDD de 2.5\". Compatible con laptops y, con adaptador, con PC de escritorio. Mejora mucho el arranque de equipos antiguos.",
       "instalacion": [
         "Apagar el equipo y desconectarlo de la corriente.",
@@ -87,25 +109,33 @@
       ],
       "precauciones": [
         "No desfragmentar: no mejora el rendimiento y consume ciclos de escritura.",
-        "La vida útil se mide en TBW (terabytes escritos); revisar la salud con SMART.",
+        "La vida útil se mide en TBW; revisar la salud con SMART.",
         "Sensible a descargas electrostáticas."
       ],
       "como_distinguir": [
-        { "id": "hdd25", "pista": "Mismo formato y conector, pero la carcasa es plástica o negra, liviana y sin placa de circuito expuesta." }
+        {
+          "id": "hdd25",
+          "pista": "Mismo formato y conector, pero la carcasa es plástica o negra, liviana y sin placa de circuito expuesta."
+        }
       ]
     },
     {
       "id": "ram_ddr3",
       "nombre": "Memoria RAM DDR3",
       "categoria": "Memoria",
-      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
       "descripcion": "Módulo de memoria de acceso aleatorio dinámica síncrona de tercera generación (DDR3 SDRAM), usado en equipos de aproximadamente 2008 a 2015.",
       "especificaciones": {
-        "formato": "[COMPLETAR: DIMM 240 pines (escritorio) o SO-DIMM 204 pines (laptop)]",
-        "capacidad": "[COMPLETAR]",
-        "velocidad": "[COMPLETAR: p. ej. PC3-12800 = 1600 MT/s]",
-        "voltaje": "[COMPLETAR: 1.5 V (DDR3) o 1.35 V (DDR3L, etiqueta PC3L)]"
+        "Formato": "DIMM de 240 pines (escritorio) o SO-DIMM de 204 pines (laptop)",
+        "Capacidad": "2, 4 u 8 GB por módulo (algunos de 16 GB)",
+        "Velocidad": "1066 a 2133 MT/s (PC3-8500 a PC3-17000)",
+        "Voltaje": "1.5 V (DDR3) o 1.35 V (DDR3L)",
+        "Latencia": "CL 9 a 11 en los módulos más comunes"
       },
+      "revisar_etiqueta": [
+        "PC3 (1.5 V) o PC3L (1.35 V): algunas laptops solo aceptan DDR3L.",
+        "Capacidad y velocidad, para combinarla con los módulos que ya tiene el equipo.",
+        "Formato: DIMM (largo, escritorio) o SO-DIMM (corto, laptop)."
+      ],
       "compatibilidad": "Solo placas madre con ranuras DDR3; la muesca impide insertarla en DDR2 o DDR4. Los módulos DDR3L (1.35 V) suelen funcionar en placas DDR3 de 1.5 V, pero no al revés: algunas laptops solo aceptan DDR3L.",
       "instalacion": [
         "Apagar el equipo y desconectarlo de la corriente.",
@@ -124,16 +154,21 @@
       "id": "psu",
       "nombre": "Fuente de poder ATX",
       "categoria": "Energía",
-      "marca_modelo": "[COMPLETAR: marca y modelo de la etiqueta]",
       "descripcion": "Fuente de alimentación conmutada en formato ATX que convierte la corriente alterna de la red en las tensiones continuas que usan los componentes de la PC.",
       "especificaciones": {
-        "potencia_nominal": "[COMPLETAR] W",
-        "entrada": "[COMPLETAR: p. ej. 200–240 V CA, 50 Hz]",
-        "salidas": "+12 V, +5 V, +3.3 V, −12 V, +5 VSB",
-        "conectores": "[COMPLETAR: ATX 24 pines, EPS 4+4 (CPU), SATA, Molex, PCIe 6+2]",
-        "certificacion": "[COMPLETAR: 80 PLUS o ninguna]"
+        "Formato": "ATX (≈150 × 86 × 140 mm)",
+        "Potencia": "típicamente 300 a 1000 W",
+        "Entrada": "100–240 V CA, 50/60 Hz (las antiguas tienen selector 115/230 V)",
+        "Salidas": "+12 V, +5 V, +3.3 V, −12 V, +5 VSB",
+        "Conectores": "ATX 24 pines, EPS 4+4 (CPU), SATA, Molex y, según el modelo, PCIe 6+2",
+        "Eficiencia": "sin certificar o 80 PLUS (White, Bronze, Gold…)"
       },
-      "compatibilidad": "Gabinetes con montaje ATX. Verificar que la potencia en +12 V alcance para el procesador y la tarjeta de video. En Bolivia la red es de 230 V / 50 Hz: si tiene selector de voltaje, debe estar en 230 V.",
+      "revisar_etiqueta": [
+        "Potencia total y amperaje en la línea de +12 V (es la que alimenta CPU y tarjeta de video).",
+        "Si tiene selector de voltaje: en Bolivia debe estar en 230 V.",
+        "Certificación 80 PLUS, como indicador de calidad."
+      ],
+      "compatibilidad": "Gabinetes con montaje ATX. Verificar que la potencia en +12 V alcance para el procesador y la tarjeta de video. En Bolivia la red es de 230 V / 50 Hz.",
       "instalacion": [
         "Verificar el selector de voltaje (230 V) antes de conectar a la red.",
         "Atornillar la fuente al gabinete con el ventilador hacia una zona con entrada de aire.",

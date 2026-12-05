@@ -85,18 +85,19 @@ function mostrarResultado(r) {
   pintarMiniatura($("miniatura"), r.miniatura, tam);
   $("r-categoria").textContent = f.categoria;
   $("r-nombre").textContent = f.nombre;
-  $("r-modelo").textContent = f.marca_modelo;
+  $("r-modelo").textContent = f.marca_modelo || "";
+  $("r-modelo").hidden = !f.marca_modelo;
   $("r-confianza").textContent = r.confianza.toFixed(3);
   $("r-medidor").style.width = `${Math.max(0, Math.min(1, r.confianza)) * 100}%`;
   $("r-umbral").style.left = `${r.tau * 100}%`;
-  $("r-umbral").title = `Umbral τ = ${r.tau.toFixed(3)}`;
+  $("r-umbral").title = `Mínimo para aceptar: ${r.tau.toFixed(3)}`;
   const margen = r.confianza - r.segundo.confianza;
   $("r-detalle").innerHTML =
-    `Umbral τ = ${r.tau.toFixed(3)} · Segundo candidato: <strong>${escapar(r.segundo.ficha.nombre)}</strong> ` +
+    `Mínimo para aceptar ${r.tau.toFixed(3)} · Segundo candidato: <strong>${escapar(r.segundo.ficha.nombre)}</strong> ` +
     `(${r.segundo.confianza.toFixed(3)}, margen ${margen.toFixed(3)}) · ${r.ms.total.toFixed(0)} ms`;
 
   const specs = Object.entries(f.especificaciones)
-    .map(([k, v]) => `<tr><th>${escapar(k.replaceAll("_", " "))}</th><td>${escapar(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><th>${escapar(k)}</th><td>${escapar(v)}</td></tr>`)
     .join("");
   const lista = (xs) => xs.map((x) => `<li>${escapar(x)}</li>`).join("");
   const distinguir = (f.como_distinguir || [])
@@ -104,7 +105,8 @@ function mostrarResultado(r) {
     .join("");
   $("r-ficha").innerHTML = `
     <h3>Descripción</h3><p>${escapar(f.descripcion)}</p>
-    <h3>Especificaciones</h3><table class="specs">${specs}</table>
+    <h3>Características típicas</h3><table class="specs">${specs}</table>
+    ${f.revisar_etiqueta?.length ? `<h3>Qué revisar en la etiqueta</h3><ul class="etiqueta-lista">${lista(f.revisar_etiqueta)}</ul>` : ""}
     <h3>Compatibilidad</h3><p>${escapar(f.compatibilidad)}</p>
     <h3>Instalación</h3><ol>${lista(f.instalacion)}</ol>
     <h3>Precauciones</h3><ul class="precauciones">${lista(f.precauciones)}</ul>
@@ -115,8 +117,8 @@ function mostrarResultado(r) {
 function mostrarNoReconocido(r) {
   pintarMiniatura($("miniatura-no"), r.miniatura, modelo.meta.entrada.tam);
   $("n-detalle").innerHTML =
-    `La similitud más alta fue <strong>${r.confianza.toFixed(3)}</strong> (con ${escapar(r.ficha.nombre)}), ` +
-    `por debajo del umbral τ = ${r.tau.toFixed(3)}. Para no mostrar una ficha equivocada, la app no da un resultado.`;
+    `La confianza más alta fue <strong>${r.confianza.toFixed(3)}</strong> (con ${escapar(r.ficha.nombre)}), ` +
+    `por debajo del mínimo para aceptar (${r.tau.toFixed(3)}). Para no mostrar una ficha equivocada, la app no da un resultado.`;
   mostrar("v-no");
 }
 

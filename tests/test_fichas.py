@@ -32,3 +32,12 @@ def test_referencias_como_distinguir_validas():
     for p in fichas["productos"]:
         for ref in p.get("como_distinguir", []):
             assert ref["id"] in ids and ref["id"] != p["id"]
+
+
+def test_sin_marcadores_pendientes_ni_marca_fija():
+    """La app se muestra al usuario: no puede quedar ningún [COMPLETAR]."""
+    texto = (RAIZ / "web/public/fichas.json").read_text(encoding="utf-8")
+    assert "COMPLETAR" not in texto
+    fichas, _ = cargar()
+    for p in fichas["productos"]:
+        assert p.get("revisar_etiqueta"), f"{p['id']}: falta revisar_etiqueta"

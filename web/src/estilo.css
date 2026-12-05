@@ -81,8 +81,9 @@ button:focus-visible, .boton:focus-within { outline: 3px solid var(--acento); ou
 .umbral { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--texto); }
 .specs { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .specs th, .specs td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--borde); vertical-align: top; }
-.specs th { color: var(--tenue); font-weight: 500; width: 40%; text-transform: capitalize; }
+.specs th { color: var(--tenue); font-weight: 500; width: 40%; }
 ol, ul { padding-left: 20px; margin: 6px 0; line-height: 1.5; }
+.etiqueta-lista li::marker { content: "🏷  "; }
 .precauciones li::marker { content: "⚠  "; }
 .consejos { color: #78350f; }
 
