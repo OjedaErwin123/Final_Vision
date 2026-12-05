@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-05T05:45:10.925Z",
+  "dispositivo": "Tecno Spark (Android 10)",
+  "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "hilos": 4,
+  "aislado": true,
+  "modelo": {"metodo": "knn", "k": 1, "tau": 0.38809728622436523, "variante": "cls", "galeria": 459, "dim": 384, "mb": 22.4, "fecha": "2026-12-04T23:50:53+00:00"},
+  "paridad_coseno": 0.996389,
+  "paridad_ok": true,
+  "inferencia_ms": {"media": 1846.9, "mediana": 1811.9, "p95": 2043, "n": 20},
+  "preproceso_ms": 83
+}

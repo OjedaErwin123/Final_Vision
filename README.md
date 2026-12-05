@@ -26,6 +26,16 @@ Aplicación web que, a partir de una foto tomada con el celular, reconoce una pi
 
 Con las mismas características DINOv2, el rechazo por similitud coseno separa piezas y objetos ajenos de forma perfecta (AUROC 1.00), frente a 0.88 de la probabilidad softmax. Los dos objetos ajenos aceptados son fotos del mismo DVD-R, que el modelo confunde con el plato de un HDD 2.5". Detalle completo en [`resultados/resumen.md`](resultados/resumen.md).
 
+**Latencia de inferencia** (modelo int8 desplegado, sin la descarga inicial):
+
+| Dispositivo | Mediana | p95 |
+|---|---|---|
+| Teléfono Tecno Spark (Android 10, Chrome 158), modo `?diag=1` | 1 812 ms | 2 043 ms |
+| Chrome de escritorio sin interfaz (2 núcleos) | 148 ms | 293 ms |
+| Colab CPU (ONNX Runtime) | 103 ms | 121 ms |
+
+En el teléfono se cumple la meta de 2 s de mediana, con poco margen.
+
 ## Cómo funciona
 
 ```mermaid
